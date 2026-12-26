@@ -1,0 +1,35 @@
+#!/bin/bash
+# Noctikki mini-bar: "toggle" pins/unpins it, "watch" flashes it on tag change.
+run=${XDG_RUNTIME_DIR:-/tmp}
+pin=$run/noctikki.pinned
+show_for=3
+
+bar() { noctalia msg "bar-$1" noctikki >/dev/null 2>&1; }
+
+case $1 in
+toggle)
+    if [ -e "$pin" ]; then rm -f "$pin"; bar hide
+    else touch "$pin"; bar show; fi
+    ;;
+watch)
+    # hide first, so a Noctalia restart starts hidden even if a watcher already runs
+    rm -f "$pin"
+    for _ in {1..30}; do bar hide && break; sleep 0.5; done
+    exec 9>"$run/noctikki.lock"
+    flock -n 9 || exit 0
+    last= timer=
+    while read -r now; do
+        [ "$now" = "$last" ] && continue
+        if [ -n "$last" ] && [ ! -e "$pin" ]; then
+            [ -n "$timer" ] && kill "$timer" 2>/dev/null
+            bar show
+            ( sleep "$show_for"; [ -e "$pin" ] || bar hide ) 9>&- &
+            timer=$!
+        fi
+        last=$now
+    done < <(mmsg watch all-tags | jq --unbuffered -c '[.all_tags[] | [.monitor, [.tags[] | select(.is_active) | .index]]]')
+    ;;
+*)
+    echo "usage: noctikki toggle|watch" >&2; exit 1
+    ;;
+esac

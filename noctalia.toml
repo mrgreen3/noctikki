@@ -1,0 +1,26 @@
+# Noctikki: summoned mini-bar
+[widget.noctikki-clock]
+type = "clock"
+format = "{:%H:%M  %a %d %b}"
+
+[bar.noctikki]
+border = "primary"
+border_width = 2
+position = "top"
+layer = "overlay"
+reserve_space = false
+auto_hide = false
+margin_ends = "35%"
+margin_edge = 8
+thickness = 30
+radius = 0
+padding = 10
+widget_spacing = 10
+background_opacity = 0.9
+shadow = false
+hover_highlight = false
+capsule = false
+font_family = "JetBrainsMono Nerd Font"
+start = ["omarchy-workspaces"]
+center = ["noctikki-clock"]
+end = ["mic", "tray", "omarchy-audio", "omarchy-network"]
