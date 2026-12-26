@@ -3,7 +3,7 @@
 *Switch tags and see where you are; the rest of the time, no bar.*
 
 A bar-less desktop for MangoWM + Noctalia v5. A small floating bar shows tags,
-time, date, tray and a few icons, only when you want it.
+time, tray and a few icons, only when you want it.
 
 - Changing tag shows it for 3 seconds (`show_for` in the script).
 - Menu or Super+B pins it open; press again to hide.
@@ -22,7 +22,7 @@ MangoWM (`mmsg`), Noctalia v5, `jq`, `flock`.
 included. Use `workspaces` and `volume` instead, and drop `mic`.
 
 ## The bar
-Tags, time and date, mic, tray, volume, weather (icon only) and a system
+Tags, time (date on hover), mic, tray, volume, weather (icon only) and a system
 monitor icon that opens Noctalia's System panel. Weather needs a location set in
 Noctalia.
 

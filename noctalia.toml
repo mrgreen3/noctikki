@@ -1,7 +1,8 @@
 # Noctikki: summoned mini-bar
 [widget.noctikki-clock]
+tooltip_format = "{:%A %d %B %Y}"
 type = "clock"
-format = "{:%H:%M  %a %d %b}"
+format = "{:%H:%M}"
 
 [bar.noctikki]
 border = "primary"
@@ -11,7 +12,7 @@ layer = "overlay"
 reserve_space = false
 auto_hide = false
 margin_ends = "35%"
-margin_edge = 8
+margin_edge = 13
 thickness = 30
 radius = 0
 padding = 10
