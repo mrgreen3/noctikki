@@ -13,7 +13,7 @@ MangoWM (`mmsg`), Noctalia v5, `jq`, `flock`.
 ## Install
 1. Copy `noctikki` to `~/scripts/` and make it executable.
 2. Append `noctalia.toml` to `~/.config/noctalia/config.toml`.
-3. Add the lines in `mango.conf` to your Mango config.
+3. Add the lines in `mango.conf` to your Mango config, replacing `YOU`.
 4. To go bar-less, add `enabled = false` under `[bar.default]`.
 
 `noctalia.toml` uses my local `omarchy-*` and `mic` widgets, which are not
