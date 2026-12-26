@@ -1,5 +1,7 @@
 # Noctikki
 
+*Switch tags and see where you are; the rest of the time, no bar.*
+
 A bar-less desktop for MangoWM + Noctalia v5. A small floating bar shows tags,
 time, date, tray and a few icons, only when you want it.
 
