@@ -23,4 +23,17 @@ capsule = false
 font_family = "JetBrainsMono Nerd Font"
 start = ["omarchy-workspaces"]
 center = ["noctikki-clock"]
-end = ["mic", "tray", "omarchy-audio", "omarchy-network"]
+end = ["mic", "tray", "omarchy-audio", "weather", "noctikki-sysmon"]
+
+[widget.weather]
+show_temperature = false
+show_condition = false
+
+[widget.noctikki-sysmon]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "none"
+show_value = false
+
+[widget.noctikki-sysmon.actions]
+left = "exec noctalia msg panel-toggle control-center system"

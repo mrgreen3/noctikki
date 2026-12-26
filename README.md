@@ -17,4 +17,12 @@ MangoWM (`mmsg`), Noctalia v5, `jq`, `flock`.
 4. To go bar-less, add `enabled = false` under `[bar.default]`.
 
 `noctalia.toml` uses my local `omarchy-*` and `mic` widgets, which are not
-included. Use `workspaces`, `volume` and `network` instead, and drop `mic`.
+included. Use `workspaces` and `volume` instead, and drop `mic`.
+
+## The bar
+Tags, time and date, mic, tray, volume, weather (icon only) and a system
+monitor icon that opens Noctalia's System panel. Weather needs a location set in
+Noctalia.
+
+The bar has a 2px `primary` border. To give Noctalia's panels the same colour,
+set `border_color = "primary"` under `[shell.panel]`.
